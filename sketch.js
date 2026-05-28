@@ -62,7 +62,7 @@ function verificarBoss() {
       y: 120,
       tamanho: 100,
       shootTimer: 0,
-      duration: 360,
+      attackEndTime: millis() + 20000,
       shotsPerVolley: 25, // 5x mais que o valor original de 5
       currentProjectileDamage: bossBaseDamage,
       damageIncrement: 10
@@ -89,7 +89,6 @@ function verificarBlackout() {
 function atualizarBoss() {
   if (!boss) return;
 
-  boss.duration -= 1;
   desenharBoss(boss);
 
   boss.shootTimer += 1;
@@ -129,7 +128,7 @@ function atualizarBoss() {
     }
   }
 
-  if (boss.duration <= 0) {
+  if (millis() > boss.attackEndTime) {
     // recompensa por sobreviver ao chefe
     vida += 100;
     boss = null;
